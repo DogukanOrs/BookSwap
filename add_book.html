@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Book - BookSwap</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="static/add_book.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo"><a href="index.html">BookSwap</a></h1>
+            <nav>
+                <div class="nav-left">
+                    <ul class="main-nav">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="add_book.html" class="active">Add Book</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                        <li><a href="login.html" id="login-link">Login</a></li>
+                    </ul>
+                </div>
+                <div class="nav-right">
+                    <div id="profile-button-container"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="page-header" class="add-book-header">
+            <div class="container">
+                <h2>List Your Book</h2>
+                <p>Share your books with our community by filling out the form below.</p>
+            </div>
+        </section>
+
+        <section id="add-book-form-section">
+            <div class="container">
+                <form id="add-book-form" action="#" method="POST"> <fieldset>
+                        <legend>Basic Information</legend>
+                        <div class="form-group">
+                            <label for="book-title">Book Title <span class="required">*</span></label>
+                            <input type="text" id="book-title" name="book_title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-author">Author <span class="required">*</span></label>
+                            <input type="text" id="book-author" name="book_author" required>
+                        </div>
+                        <div class="form-group half-width">
+                            <label for="book-isbn">ISBN</label>
+                            <input type="text" id="book-isbn" name="book_isbn" placeholder="ISBN-10 or ISBN-13">
+                        </div>
+                        <div class="form-group half-width">
+                            <label for="book-publisher">Publisher</label>
+                            <input type="text" id="book-publisher" name="book_publisher">
+                        </div>
+                         <div class="form-group half-width">
+                            <label for="publication-year">Publication Year</label>
+                            <input type="number" id="publication-year" name="publication_year" min="1000" max="2099" placeholder="YYYY">
+                        </div>
+                        <div class="form-group half-width">
+                            <label for="book-language">Language</label>
+                            <input type="text" id="book-language" name="book_language" value="English">
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Details & Category</legend>
+                        <div class="form-group">
+                            <label for="book-category">Category <span class="required">*</span></label>
+                            <select id="book-category" name="book_category" required>
+                                <option value="" disabled selected>Select a category</option>
+                                <option value="fiction">Fiction</option>
+                                <option value="science-fiction">Science Fiction</option>
+                                <option value="mystery">Mystery & Thriller</option>
+                                <option value="fantasy">Fantasy</option>
+                                <option value="history">History</option>
+                                <option value="biography">Biography</option>
+                                <option value="childrens">Children's Books</option>
+                                <option value="textbook">Textbook/Educational</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-condition">Condition <span class="required">*</span></label>
+                            <select id="book-condition" name="book_condition" required>
+                                <option value="" disabled selected>Select book condition</option>
+                                <option value="new">New</option>
+                                <option value="like_new">Like New</option>
+                                <option value="very_good">Very Good</option>
+                                <option value="good">Good</option>
+                                <option value="acceptable">Acceptable</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-description">Description</label>
+                            <textarea id="book-description" name="book_description" rows="6" placeholder="Provide a brief description of the book, its plot, condition details, etc."></textarea>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Listing & Pricing</legend>
+                        <div class="form-group">
+                            <label>Listing Type <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="listing_type" value="sale" checked> For Sale</label>
+                                <label><input type="radio" name="listing_type" value="swap"> For Swap</label>
+                                <label><input type="radio" name="listing_type" value="sale_or_swap"> For Sale or Swap</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-price">Price (if for sale)</label>
+                            <input type="number" id="book-price" name="book_price" step="0.01" min="0" placeholder="e.g., 15.00 (USD, EUR, etc.)">
+                        </div>
+                         <div class="form-group">
+                            <label for="book-tags">Tags/Keywords</label>
+                            <input type="text" id="book-tags" name="book_tags" placeholder="e.g., classic, adventure, bestseller (comma-separated)">
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Upload Images</legend>
+                        <div class="form-group">
+                            <label for="book-images">Book Cover & Other Images</label>
+                            <input type="file" id="book-images" name="book_images[]" multiple accept="image/*">
+                            <small>You can upload multiple images. First image will be the primary cover.</small>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">List My Book</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Book Exchange Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Add API JavaScript file -->
+    <script src="/static/js/api.js"></script>
+    <script>
+        // Handle form submission
+        document.getElementById('add-book-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const formData = {
+                title: document.getElementById('book-title').value.trim(),
+                author: document.getElementById('book-author').value.trim(),
+                isbn: document.getElementById('book-isbn').value.trim() || null,
+                publisher: document.getElementById('book-publisher').value.trim() || null,
+                publication_year: document.getElementById('publication-year').value || null,
+                language: document.getElementById('book-language').value.trim() || 'English',
+                category_id: parseInt(document.getElementById('book-category').value, 10), // Parse as integer
+                condition: document.getElementById('book-condition').value,
+                description: document.getElementById('book-description').value.trim() || null,
+                price: document.getElementById('book-price').value || null,
+                listing_type: document.querySelector('input[name="listing_type"]:checked').value,
+                tags: document.getElementById('book-tags').value.trim() || null
+            };
+
+            // Handle cover image
+            const imageInput = document.getElementById('book-images');
+            if (imageInput.files && imageInput.files.length > 0) {
+                formData.cover_image = imageInput.files[0];
+            }
+            
+            try {
+                // Validate required fields
+                if (!formData.title) throw new Error('Book title is required');
+                if (!formData.author) throw new Error('Author name is required');
+                if (!formData.category_id) throw new Error('Please select a category');
+                if (!formData.condition) throw new Error('Please select book condition');
+                
+                // If price is required for 'sale' or 'sale_or_swap' listing types
+                if ((formData.listing_type === 'sale' || formData.listing_type === 'sale_or_swap') && !formData.price) {
+                    throw new Error('Price is required for books listed for sale');
+                }
+
+                console.log('Submitting form data:', formData);
+                const result = await window.api.books.create(formData);
+                alert('Book added successfully!');
+                window.location.href = `book_detail.html?id=${result.id}`;
+            } catch (error) {
+                console.error('Error adding book:', error);
+                alert(error.message || 'Failed to add book. Please try again.');
+            }
+        });
+
+        // Load categories and update navigation when page loads
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                // Update navigation
+                await window.api.auth.updateNavigation();
+                
+                // Load categories
+                const categories = await window.api.books.getCategories();
+                const categorySelect = document.getElementById('book-category');
+                
+                // Clear existing options except the first one
+                while (categorySelect.options.length > 1) {
+                    categorySelect.remove(1);
+                }
+                
+                // Add categories from API
+                categories.forEach(category => {
+                    const option = document.createElement('option');
+                    option.value = category.id; // Make sure we're using the numeric ID
+                    option.textContent = category.name;
+                    categorySelect.appendChild(option);
+                });
+
+                console.log('Categories loaded:', categories);
+            } catch (error) {
+                console.error('Error initializing page:', error);
+                alert('Failed to load categories. Please refresh the page.');
+            }
+        });
+    </script>
+</body>
+</html>

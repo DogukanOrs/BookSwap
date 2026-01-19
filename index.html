@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Exchange Platform</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo"><a href="index.html">BookSwap</a></h1>
+            <nav>
+                <div class="nav-left">
+                    <ul class="main-nav">
+                        <li><a href="index.html" class="active">Home</a></li>
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="add_book.html">Add Book</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                        <li><a href="login.html" id="login-link">Login</a></li>
+                    </ul>
+                </div>
+                <div class="nav-right">
+                
+                    <div id="profile-button-container"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container">
+                <h2>Find Your Next Second-Hand Book!</h2>
+                <form id="search-form">
+                    <input type="text" id="search-input" placeholder="Book title, author, or ISBN...">
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="categories">
+            <div class="container">
+                <h3>Browse by Category</h3>
+                <div class="category-list">
+                    <a href="books.html?category=fiction" class="category-item">
+                        <i class="fas fa-book-open"></i> <span>Fiction</span>
+                    </a>
+                    <a href="books.html?category=science-fiction" class="category-item">
+                        <i class="fas fa-rocket"></i>
+                        <span>Science Fiction</span>
+                    </a>
+                    <a href="books.html?category=history" class="category-item">
+                        <i class="fas fa-landmark"></i>
+                        <span>History</span>
+                    </a>
+                    <a href="books.html?category=education" class="category-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Education</span>
+                    </a>
+                    <a href="books.html?category=physics" class="category-item">
+                        <i class="fas fa-atom"></i>
+                        <span>Physics</span>
+                    </a>
+                    <a href="books.html" class="category-item">
+                        <i class="fas fa-ellipsis-h"></i>
+                        <span>More Categories</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="featured-books">
+            <div class="container">
+                <h3>Popular Books</h3>
+                <div class="book-list" id="popular-books-list">
+                    <div class="book-card loading">
+                        <div class="loading-spinner"></div>
+                        <p>Loading popular books...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-us">
+            <div class="container">
+                <h3>Why Choose BookSwap?</h3>
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h4>Easy Swapping & Selling</h4>
+                        <p>List your bookseffortlessly and find great reads from others.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-users"></i>
+                        <h4>Vibrant Community</h4>
+                        <p>Connect with fellow book lovers and discover new favorites.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Secure Transactions</h4>
+                        <p>Trade and sell with confidence through our reliable platform.</p>
+                    </div>
+                     <div class="benefit-item">
+                        <i class="fas fa-leaf"></i>
+                        <h4>Eco-Friendly</h4>
+                        <p>Give books a second life and contribute to sustainability.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h3>What Our Users Say</h3>
+                <div class="testimonial-list">
+                    <div class="testimonial-item">
+                        <p class="quote">"I found so many great books here and easily swapped some of my old ones. Highly recommended!"</p>
+                        <p class="user-name">- Alex P.</p>
+                    </div>
+                    <div class="testimonial-item">
+                        <p class="quote">"The best platform for second-hand books! The community is friendly and the process is super smooth."</p>
+                        <p class="user-name">- Sarah K.</p>
+                    </div>
+                    <div class="testimonial-item">
+                        <p class="quote">"Love the eco-friendly aspect and the sheer variety of books available. My go-to place for reading material."</p>
+                        <p class="user-name">- Mike B.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Book Exchange Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('Page loaded, updating navigation...');
+            try {
+                await window.api.auth.updateNavigation();
+                console.log('Navigation updated successfully');
+
+                // Load popular books
+                const popularBooksList = document.getElementById('popular-books-list');
+                try {
+                    const response = await window.api.books.getPopular(3);
+                    const popularBooks = response.results || response; 
+                    
+                    if (!Array.isArray(popularBooks) || popularBooks.length === 0) {
+                        popularBooksList.innerHTML = '<p class="no-books">No popular books available at the moment.</p>';
+                        return;
+                    }
+
+                    const displayBooks = popularBooks.slice(0, 3);
+
+                    popularBooksList.innerHTML = displayBooks.map(book => `
+                        <div class="book-card">
+                            <img src="${book.cover_image || '/static/img/default-book-cover.jpg'}" alt="${book.title} Cover">
+                            <h4>${book.title}</h4>
+                            <p class="author">${book.author}</p>
+                            <p class="price">${book.listing_type === 'swap' ? 'For Swap' : 
+                                            book.listing_type === 'sale_or_swap' ? `$${book.price} (or Swap)` : 
+                                            `$${book.price}`}</p>
+                            <p class="seller"><i class="fas fa-user"></i> Listed by: ${book.seller ? book.seller.username : 'Unknown'}</p>
+                            <a href="book_detail.html?id=${book.id}" class="btn">Details</a>
+                        </div>
+                    `).join('');
+
+                } catch (error) {
+                    console.error('Error loading popular books:', error);
+                    popularBooksList.innerHTML = '<p class="error">Failed to load popular books. Please try again later.</p>';
+                }
+
+            } catch (error) {
+                console.error('Error updating navigation:', error);
+            }
+        });
+    </script>
+
+    <style>
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .book-card.loading {
+            text-align: center;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .error {
+            color: #dc3545;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .no-books {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .book-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .book-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            min-height: 400px;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .book-card img {
+            width: 150px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .book-card h4 {
+            font-size: 1.1em;
+            margin: 10px 0;
+            text-align: center;
+            color: #333;
+        }
+
+        .book-card p {
+            margin: 5px 0;
+            color: #666;
+            text-align: center;
+        }
+
+        .book-card .author {
+            color: #666;
+            font-style: italic;
+        }
+
+        .book-card .price {
+            font-weight: bold;
+            color: #2ecc71;
+            margin: 8px 0;
+        }
+
+        .book-card .seller {
+            font-size: 0.9em;
+            color: #666;
+            margin: 8px 0;
+        }
+
+        .book-card .seller i {
+            color: #007bff;
+            margin-right: 5px;
+        }
+
+        .book-card .btn {
+            margin-top: auto; 
+            padding: 8px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .book-card .btn:hover {
+            background-color: #0056b3;
+        }
+
+        @media (max-width: 768px) {
+            .book-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .book-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

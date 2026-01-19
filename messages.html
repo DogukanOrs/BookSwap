@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - BookSwap</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .messages-container {
+            max-width: 1200px;
+            height: calc(100vh - 100px);
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .conversations-list {
+            width: 300px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-container {
+            flex-grow: 1;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .conversations-header {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .chat-header {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .conversation-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .conversation-item:hover {
+            background: #f8f9fa;
+        }
+
+        .conversation-item.active {
+            background: #e9ecef;
+        }
+
+        .conversation-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .conversation-details {
+            flex-grow: 1;
+        }
+
+        .conversation-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .conversation-preview {
+            color: #666;
+            font-size: 0.9em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            position: relative;
+            word-wrap: break-word;
+        }
+
+        .message-bubble.sent {
+            background: #007bff;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message-bubble.received {
+            background: #e9ecef;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-time {
+            font-size: 0.75em;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .chat-input {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input textarea {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            resize: none;
+            height: 40px;
+            line-height: 20px;
+        }
+
+        .chat-input button {
+            padding: 0 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .chat-input button:hover {
+            background: #0056b3;
+        }
+
+        .no-chat-selected {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #666;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .no-chat-selected i {
+            font-size: 48px;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+
+        .unread-badge {
+            background: #dc3545;
+            color: white;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 5px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .messages-container {
+                padding: 0 10px;
+                height: calc(100vh - 80px);
+            }
+
+            .conversations-list {
+                width: 100%;
+                display: none;
+            }
+
+            .chat-container {
+                width: 100%;
+            }
+
+            .show-conversations .conversations-list {
+                display: block;
+            }
+
+            .show-conversations .chat-container {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo"><a href="index.html">BookSwap</a></h1>
+            <nav>
+                <div class="nav-left">
+                    <ul class="main-nav">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="add_book.html">Add Book</a></li>
+                        <li><a href="messages.html" class="active">Messages</a></li>
+                        <li><a href="login.html" id="login-link">Login</a></li>
+                    </ul>
+                </div>
+                <div class="nav-right">
+                    <div id="profile-button-container"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="messages-container">
+            <!-- Conversations List -->
+            <div class="conversations-list">
+                <div class="conversations-header">
+                    <h3>Messages</h3>
+                </div>
+                <div id="conversations">
+                    <!-- Conversations will be loaded here -->
+                    <div class="loading">Loading conversations...</div>
+                </div>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <div id="no-chat" class="no-chat-selected">
+                    <i class="fas fa-comments"></i>
+                    <h3>Select a conversation</h3>
+                    <p>Choose a conversation from the list to start messaging</p>
+                </div>
+
+                <div id="chat" style="display: none; height: 100%; flex-direction: column;">
+                    <div class="chat-header">
+                        <div class="conversation-avatar">
+                            <span id="chat-avatar"></span>
+                        </div>
+                        <div class="conversation-name" id="chat-name"></div>
+                    </div>
+
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Messages will be loaded here -->
+                    </div>
+
+                    <div class="chat-input">
+                        <textarea 
+                            placeholder="Type a message..." 
+                            id="message-input"
+                            onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); handleSendMessage(); return false; }"
+                        ></textarea>
+                        <button type="button" onclick="handleSendMessage(); return false;">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="static/js/api.js"></script>
+    <script>
+        let currentUser = null;
+        let conversations = new Map();
+        let currentChat = null;
+
+        // Function to get unique conversations from messages
+        function getConversations(messages) {
+            const conversationsMap = new Map();
+            
+            messages.forEach(msg => {
+                const otherUser = msg.sender.username === currentUser.username ? msg.recipient : msg.sender;
+                const key = otherUser.username;
+                
+                if (!conversationsMap.has(key)) {
+                    conversationsMap.set(key, {
+                        username: otherUser.username,
+                        lastMessage: msg,
+                        unreadCount: msg.sender.username !== currentUser.username && !msg.is_read ? 1 : 0
+                    });
+                } else {
+                    const conv = conversationsMap.get(key);
+                    if (msg.created_at > conv.lastMessage.created_at) {
+                        conv.lastMessage = msg;
+                    }
+                    if (msg.sender.username !== currentUser.username && !msg.is_read) {
+                        conv.unreadCount++;
+                    }
+                }
+            });
+            
+            return conversationsMap;
+        }
+
+        // Function to create conversation item HTML
+        function createConversationItem(username, lastMessage, unreadCount, isActive = false) {
+            const initial = username.charAt(0).toUpperCase();
+            const date = new Date(lastMessage.created_at);
+            const formattedDate = date.toLocaleDateString();
+            
+            return `
+                <div class="conversation-item ${isActive ? 'active' : ''}" onclick="openChat('${username}')">
+                    <div class="conversation-avatar">
+                        ${initial}
+                    </div>
+                    <div class="conversation-details">
+                        <div class="conversation-name">
+                            ${username}
+                            ${unreadCount > 0 ? `<span class="unread-badge">${unreadCount}</span>` : ''}
+                        </div>
+                        <div class="conversation-preview">${lastMessage.content}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Function to create message bubble HTML
+        function createMessageBubble(message) {
+            const isSent = message.sender.username === currentUser.username;
+            const date = new Date(message.created_at);
+            const formattedTime = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            return `
+                <div class="message-bubble ${isSent ? 'sent' : 'received'}">
+                    <div class="message-text">${message.content}</div>
+                    <div class="message-time">${formattedTime}</div>
+                </div>
+            `;
+        }
+
+        // Function to load conversations
+        async function loadConversations() {
+            try {
+                const [inboxMessages, sentMessages] = await Promise.all([
+                    window.api.messages.getInbox(),
+                    window.api.messages.getSent()
+                ]);
+
+                const allMessages = [...inboxMessages, ...sentMessages];
+                conversations = getConversations(allMessages);
+
+                const conversationsHtml = Array.from(conversations.entries())
+                    .sort((a, b) => new Date(b[1].lastMessage.created_at) - new Date(a[1].lastMessage.created_at))
+                    .map(([username, conv]) => 
+                        createConversationItem(
+                            username, 
+                            conv.lastMessage, 
+                            conv.unreadCount,
+                            currentChat === username
+                        )
+                    )
+                    .join('');
+
+                document.getElementById('conversations').innerHTML = conversationsHtml || `
+                    <div class="no-messages">
+                        <i class="fas fa-inbox"></i>
+                        <p>No conversations yet</p>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading conversations:', error);
+                document.getElementById('conversations').innerHTML = `
+                    <div class="error">Failed to load conversations: ${error.message}</div>
+                `;
+            }
+        }
+
+        // Function to load chat messages
+        async function loadChat(username) {
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.innerHTML = '<div class="loading">Loading messages...</div>';
+
+            try {
+                const [inboxMessages, sentMessages] = await Promise.all([
+                    window.api.messages.getInbox(),
+                    window.api.messages.getSent()
+                ]);
+
+                const messages = [...inboxMessages, ...sentMessages]
+                    .filter(msg => 
+                        msg.sender.username === username || 
+                        msg.recipient.username === username
+                    )
+                    .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+
+                chatMessages.innerHTML = messages.map(msg => createMessageBubble(msg)).join('');
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Mark messages as read
+                const unreadMessages = messages.filter(msg => 
+                    !msg.is_read && msg.sender.username === username
+                );
+                
+                await Promise.all(unreadMessages.map(msg => 
+                    window.api.messages.markAsRead(msg.id)
+                ));
+
+                // Update conversations list to reflect read messages
+                loadConversations();
+            } catch (error) {
+                console.error('Error loading chat:', error);
+                chatMessages.innerHTML = `
+                    <div class="error">Failed to load messages: ${error.message}</div>
+                `;
+            }
+        }
+
+        // Function to open a chat
+        function openChat(username) {
+            currentChat = username;
+            document.getElementById('no-chat').style.display = 'none';
+            document.getElementById('chat').style.display = 'flex';
+            document.getElementById('chat-avatar').textContent = username.charAt(0).toUpperCase();
+            document.getElementById('chat-name').textContent = username;
+            loadChat(username);
+
+            // Update active state in conversations list
+            document.querySelectorAll('.conversation-item').forEach(item => {
+                item.classList.toggle('active', 
+                    item.querySelector('.conversation-name').textContent.trim() === username
+                );
+            });
+
+            // On mobile, show chat view
+            if (window.innerWidth <= 768) {
+                document.querySelector('.messages-container').classList.remove('show-conversations');
+            }
+        }
+
+        // Function to handle sending messages
+        async function handleSendMessage() {
+            if (!currentChat) return;
+
+            const input = document.getElementById('message-input');
+            const content = input.value.trim();
+            if (!content) return;
+
+            try {
+                await window.api.messages.send({
+                    recipient_username: currentChat,
+                    content: content
+                });
+
+                input.value = '';
+                await loadChat(currentChat);
+                await loadConversations();
+            } catch (error) {
+                console.error('Error sending message:', error);
+                alert('Failed to send message: ' + error.message);
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                await window.api.auth.updateNavigation();
+                
+                // Check if user is logged in
+                currentUser = await window.api.auth.getCurrentUser();
+                if (!currentUser) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                // Load initial conversations
+                await loadConversations();
+
+                // Set up periodic refresh
+                setInterval(async () => {
+                    if (document.visibilityState === 'visible') {
+                        await loadConversations();
+                        if (currentChat) {
+                            await loadChat(currentChat);
+                        }
+                    }
+                }, 10000); // Refresh every 10 seconds when page is visible
+            } catch (error) {
+                console.error('Error initializing page:', error);
+            }
+        });
+
+        // Handle mobile view
+        if (window.innerWidth <= 768) {
+            document.querySelector('.messages-container').classList.add('show-conversations');
+        }
+    </script>
+</body>
+</html> 

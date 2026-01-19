@@ -1,0 +1,329 @@
+/* ==========================================================================
+   User Profile Page Specific Styles (user-profile-page.css)
+   ========================================================================== */
+
+.user-profile-page-main {
+    padding: 30px 0 50px 0;
+    background-color: #f4f7f6; /* Light background for the page */
+}
+
+.profile-header-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px; /* Space between avatar and summary */
+    margin-bottom: 30px;
+}
+
+.profile-avatar-section {
+    flex-shrink: 0; /* Prevent avatar section from shrinking */
+    text-align: center;
+}
+
+#profile-avatar-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #007BFF; /* Main site blue border */
+    object-fit: cover;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.change-avatar-btn {
+    background-color: #e9ecef;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+.change-avatar-btn i {
+    margin-right: 5px;
+}
+.change-avatar-btn:hover {
+    background-color: #007BFF;
+    color: #fff;
+    border-color: #007BFF;
+}
+
+.profile-summary-section {
+    flex-grow: 1;
+}
+
+.profile-summary-section #user-display-name {
+    font-size: 28px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+.profile-summary-section #user-fullname {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 8px;
+}
+.profile-summary-section .member-since {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 15px;
+}
+.profile-actions-header .btn-outline { /* Assuming .btn-sm and .btn-outline are globally styled or defined in style.css */
+    /* Example specific styling if needed: */
+    /* border-color: #007BFF; color: #007BFF; */
+}
+.profile-actions-header .btn-outline i {
+    margin-right: 5px;
+}
+
+
+/* Profile Content Tabs */
+.profile-content-tabs {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    padding: 0; /* Remove padding here, add to tab-content */
+    overflow: hidden; /* Ensure rounded corners are respected by children */
+}
+
+.tabs.profile-nav-tabs {
+    display: flex;
+    background-color: #f8f9fa; /* Light background for tab navigation bar */
+    border-bottom: 1px solid #dee2e6;
+    padding: 0 20px; /* Padding for the tab bar itself */
+}
+
+.profile-nav-tabs .tab-link {
+    background-color: transparent;
+    border: none;
+    padding: 15px 20px; /* Generous padding for tabs */
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #495057; /* Neutral tab text color */
+    transition: color 0.3s ease, border-bottom-color 0.3s ease;
+    border-bottom: 3px solid transparent; /* Indicator line placeholder */
+    margin-right: 10px; /* Space between tabs */
+}
+.profile-nav-tabs .tab-link i {
+    margin-right: 8px;
+}
+
+.profile-nav-tabs .tab-link:hover {
+    color: #007BFF;
+}
+
+.profile-nav-tabs .tab-link.active {
+    color: #007BFF; /* Main site blue for active tab */
+    border-bottom-color: #007BFF;
+}
+
+.tab-content { /* General style for all tab content divs */
+    display: none;
+    padding: 25px 30px; /* Padding within each tab's content area */
+    line-height: 1.7;
+    color: #333;
+}
+.tab-content.active {
+    display: block;
+}
+
+.tab-content h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Overview Tab Stats */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+.stat-item {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+}
+.stat-item h4 {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.stat-item p {
+    font-size: 24px;
+    font-weight: 600;
+    color: #007BFF;
+}
+
+/* My Listings Tab */
+.tab-header-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px; /* Replaces h3 margin */
+}
+.tab-header-action h3 {
+    margin-bottom: 0; /* Remove default margin as it's handled by parent */
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.tab-header-action .btn i {
+    margin-right: 5px;
+}
+
+.user-listings .book-card,
+.user-wishlist .book-card {
+    /* .book-card styles are global from style.css */
+    /* Add specific overrides or container styles if needed */
+}
+.user-listings .book-card .listing-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+.user-listings .book-card .listing-actions .btn-danger,
+.user-wishlist .book-card .btn-danger {
+    /* Assuming .btn-sm and .btn-outline are global or defined in style.css */
+    /* Example for a danger button if not globally defined */
+    background-color: #dc3545;
+    color: white;
+    border:none;
+}
+.user-listings .book-card .listing-actions .btn-danger:hover,
+.user-wishlist .book-card .btn-danger:hover {
+    background-color: #c82333;
+}
+
+.no-listings-message, .no-wishlist-message {
+    text-align: center;
+    padding: 20px;
+    color: #555;
+    font-size: 16px;
+}
+.no-listings-message a, .no-wishlist-message a {
+    color: #007BFF;
+    font-weight: 500;
+}
+
+
+/* Settings Tab Forms */
+#edit-profile-form fieldset {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px 25px;
+    margin-bottom: 30px;
+}
+#edit-profile-form legend {
+    font-size: 18px;
+    font-weight: 600;
+    color: #007BFF;
+    padding: 0 10px;
+    margin-left: 10px;
+}
+/* Reusing .form-group, input, textarea, select styles from add-book-page.css
+   or auth-pages.css if made global, or define them here if specific.
+   For simplicity, let's assume similar form styling to add-book.html
+   If not, copy those .form-group, input, textarea styles here. */
+#edit-profile-form .form-group {
+    margin-bottom: 20px;
+}
+#edit-profile-form .form-group label {
+    display: block;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+#edit-profile-form .form-group input[type="text"],
+#edit-profile-form .form-group input[type="email"],
+#edit-profile-form .form-group input[type="password"],
+#edit-profile-form .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #444;
+}
+#edit-profile-form .form-group input:disabled {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+#edit-profile-form .form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+#edit-profile-form .form-group small {
+    font-size: 13px;
+    color: #777;
+    margin-top: 4px;
+    display: block;
+}
+#edit-profile-form .form-actions {
+    text-align: right;
+}
+#edit-profile-form .form-actions .btn-primary {
+    /* Styles from global .btn.btn-primary or define here */
+    padding: 10px 25px;
+}
+
+
+/* Responsive adjustments for User Profile Page */
+@media (max-width: 768px) {
+    .profile-header-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    .profile-nav-tabs {
+        padding: 0 10px;
+        flex-wrap: wrap; /* Allow tabs to wrap */
+    }
+    .profile-nav-tabs .tab-link {
+        padding: 12px 15px;
+        font-size: 14px;
+        flex-basis: 50%; /* Two tabs per row approx on mobile */
+        text-align: center;
+        margin-right: 0; /* Remove margin, use gap if needed */
+    }
+    .tab-content {
+        padding: 20px;
+    }
+    .tab-header-action {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch; /* Make button full width */
+    }
+    .tab-header-action .btn {
+        width: 100%;
+    }
+    .user-listings .book-card,
+    .user-wishlist .book-card {
+        /* Adjust .book-card for smaller screens if needed, often handled by global .book-list grid */
+    }
+}
+
+@media (max-width: 480px) {
+    #profile-avatar-img {
+        width: 100px;
+        height: 100px;
+    }
+    .profile-summary-section #user-display-name {
+        font-size: 24px;
+    }
+    .profile-nav-tabs .tab-link {
+        flex-basis: 100%; /* One tab per row on very small screens */
+    }
+}

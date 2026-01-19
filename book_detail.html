@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Title - BookSwap</title> 
+    <link rel="stylesheet" href="static/style.css"> 
+    <link rel="stylesheet" href="static/book_detail.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Add modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: relative;
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .message-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message-input {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+        }
+
+        .send-message-btn {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .send-message-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .message-error {
+            color: #dc3545;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .message-success {
+            color: #28a745;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Seller styles */
+        .seller-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .seller-info h4 {
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .seller-info h4 i {
+            color: #007bff;
+        }
+
+        .seller-info p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .seller-info .seller-name a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .seller-info .seller-name a:hover {
+            text-decoration: underline;
+        }
+
+        .listing-date {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        #seller .seller-profile-brief {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #seller .seller-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        #seller .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        #seller .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        #seller .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Action Buttons Styling */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            justify-content: space-between;
+        }
+
+        .action-buttons button,
+        .action-buttons a {
+            flex: 1;
+            padding: 12px 20px;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .action-buttons .btn-primary {
+            background-color: #007bff;
+            color: white;
+            border: none;
+        }
+
+        .action-buttons .btn-secondary {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .action-buttons .btn-outline {
+            background-color: transparent;
+            color: #007bff;
+            border: 1px solid #007bff;
+        }
+
+        .action-buttons .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .action-buttons .btn-secondary:hover {
+            background-color: #e2e6ea;
+        }
+
+        .action-buttons .btn-outline:hover {
+            background-color: #007bff;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-buttons button,
+            .action-buttons a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo"><a href="index.html">BookSwap</a></h1>
+            <nav>
+                <div class="nav-left">
+                    <ul class="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                        <li><a href="books.html" class="active">Books</a></li>
+                        <li><a href="add_book.html">Add Book</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                        <li><a href="login.html" id="login-link">Login</a></li>
+                </ul>
+                </div>
+                <div class="nav-right">
+                    <div id="profile-button-container"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="book-detail-page-main">
+        <div class="container">
+            <div class="book-detail-layout">
+                <section class="book-gallery">
+                    <div class="main-image-container">
+                        <img id="main-book-image" src="images/placeholder_book_large.png" alt="The Great Gatsby Cover">
+                        </div>
+                </section>
+
+                <section class="book-info-actions">
+                    <h1 class="book-title">The Great Gatsby</h1> <p class="book-author">by <a href="author-search.html?q=F. Scott Fitzgerald">F. Scott Fitzgerald</a></p> <div class="book-meta-top">
+                        <span class="book-condition">Condition: <strong>Like New</strong></span> <span class="book-category-tag"><a href="category-fiction.html">Fiction</a></span> </div>
+
+                    <p class="book-price-status">
+                        <span class="price">$12.50</span> <span class="status">(For Sale)</span>
+                    </p>
+                    
+                    <div class="seller-info">
+                        <h4><i class="fas fa-user"></i> Seller Information</h4>
+                        <p class="seller-name">Listed by: <a href="#" id="seller-username">Loading...</a></p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <!-- Buttons will be dynamically inserted here -->
+                    </div>
+
+                    <div class="book-short-summary">
+                        <h4>Description:</h4>
+                        <p id="book-description">Loading description...</p>
+                    </div>
+                </section>
+            </div>
+
+            <section class="book-more-details">
+                <div class="tabs">
+                    <button class="tab-link active" onclick="openTab(event, 'description')">Description</button>
+                    <button class="tab-link" onclick="openTab(event, 'details')">Book Details</button>
+                    <button class="tab-link" onclick="openTab(event, 'seller')">Seller Information</button>
+                    </div>
+
+                <div id="description" class="tab-content active">
+                    <h3>Full Description</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    <p>Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Donec velit neque, auctor sit amet aliquam vel, ullamcorper sit amet ligula. Curabitur aliquet quam id dui posuere blandit.</p>
+                    </div>
+
+                <div id="details" class="tab-content">
+                    <h3>Book Specifics</h3>
+                    <ul class="details-list">
+                        <li><strong>ISBN:</strong> 978-0743273565</li> <li><strong>Publisher:</strong> Scribner</li> <li><strong>Publication Year:</strong> 2004</li> <li><strong>Language:</strong> English</li> <li><strong>Pages:</strong> 180</li> <li><strong>Format:</strong> Paperback</li> <li><strong>Edition:</strong> Reissue</li> <li><strong>Tags:</strong> <span class="tag">classic</span> <span class="tag">jazz age</span> <span class="tag">american literature</span></li> </ul>
+                </div>
+
+                <div id="seller" class="tab-content">
+                    <h3>About the Seller</h3>
+                    <div class="seller-profile-brief">
+                        <div class="seller-header">
+                            <i class="fas fa-user-circle fa-3x"></i>
+                            <div class="seller-info">
+                                <h4>${book.seller ? book.seller.username : 'Unknown'}</h4>
+                            </div>
+                        </div>
+                        <div class="seller-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">${book.seller ? book.seller.total_books || 0 : 0}</div>
+                                <div class="stat-label">Books Listed</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${book.seller ? book.seller.successful_sales || 0 : 0}</div>
+                                <div class="stat-label">Successful Sales</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">
+                                    <i class="fas fa-star"></i> ${book.seller ? book.seller.rating || '0.0' : '0.0'}
+                                </div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="seller-actions" style="margin-top: 20px; text-align: center;">
+                            <a href="#" class="btn btn-primary" id="contact-seller-btn">
+                                <i class="fas fa-envelope"></i> Contact Seller
+                            </a>
+                            <a href="#" class="btn btn-secondary" id="view-seller-books">
+                                <i class="fas fa-book"></i> View All Books
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Book Exchange Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Message Modal -->
+    <div id="message-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeMessageModal()">&times;</span>
+            <h3>Send Message to <span id="recipient-name"></span></h3>
+            <form id="message-form" class="message-form" onsubmit="sendMessage(event)">
+                <textarea 
+                    class="message-input" 
+                    placeholder="Write your message here..." 
+                    required
+                ></textarea>
+                <button type="submit" class="send-message-btn">Send Message</button>
+            </form>
+            <div id="message-error" class="message-error"></div>
+            <div id="message-success" class="message-success"></div>
+        </div>
+    </div>
+
+    <!-- Add API JavaScript file -->
+    <script src="static/js/api.js"></script>
+    <script>
+        // Function to handle tab switching
+        function openTab(evt, tabName) {
+            const tabcontent = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            const tablinks = document.getElementsByClassName("tab-link");
+            for (let i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Function to toggle wishlist
+        async function toggleWishlist() {
+            try {
+                // Check if user is logged in
+                const currentUser = await window.api.auth.getCurrentUser();
+                if (!currentUser) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                const urlParams = new URLSearchParams(window.location.search);
+                const bookId = urlParams.get('id');
+                
+                const response = await window.api.wishlist.toggle(bookId);
+                const wishlistButton = document.querySelector('.btn-secondary');
+                const wishlistText = document.getElementById('wishlist-text');
+                
+                if (response.status === 'added') {
+                    wishlistButton.classList.add('active');
+                    wishlistText.textContent = 'Remove from Wishlist';
+                } else {
+                    wishlistButton.classList.remove('active');
+                    wishlistText.textContent = 'Add to Wishlist';
+                }
+            } catch (error) {
+                console.error('Error toggling wishlist:', error);
+                alert('Failed to update wishlist. Please try again later.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                // Get book ID from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const bookId = urlParams.get('id');
+                
+                if (!bookId) {
+                    alert('No book ID provided');
+                    window.location.href = '/books.html';
+                    return;
+                }
+
+                // Fetch book details
+                const book = await window.api.books.getById(bookId);
+                console.log('Book details:', book);
+                
+                // Update page title
+                document.title = `${book.title} - BookSwap`;
+                
+                // Update book details in the header section
+                document.querySelector('.book-title').textContent = book.title;
+                document.querySelector('.book-author').innerHTML = `by ${book.author}`;
+                document.querySelector('.book-condition').innerHTML = `Condition: <strong>${book.condition || 'Not specified'}</strong>`;
+                document.querySelector('.book-category-tag a').textContent = book.category ? book.category.name : 'Uncategorized';
+                
+                // Update price and status
+                const priceStatus = document.querySelector('.book-price-status');
+                if (book.listing_type === 'swap') {
+                    priceStatus.innerHTML = '<span class="status">For Swap</span>';
+                } else if (book.listing_type === 'sale_or_swap') {
+                    priceStatus.innerHTML = `<span class="price">$${book.price}</span> <span class="status">(For Sale or Swap)</span>`;
+                } else {
+                    priceStatus.innerHTML = `<span class="price">$${book.price}</span> <span class="status">(For Sale)</span>`;
+                }
+
+                // Update seller information and buttons
+                document.getElementById('seller-username').textContent = book.seller ? book.seller.username : 'Unknown';
+
+                // Check if current user is the seller and update action buttons
+                const currentUser = await window.api.auth.getCurrentUser();
+                const actionButtons = document.querySelector('.action-buttons');
+
+                if (currentUser && book.seller && currentUser.username === book.seller.username) {
+                    // Show edit/delete buttons for seller
+                    actionButtons.innerHTML = `
+                        <button type="button" class="btn btn-primary" onclick="location.href='edit_book.html?id=${book.id}'">
+                            <i class="fas fa-edit"></i> Edit Listing
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="deleteBook(${book.id})">
+                            <i class="fas fa-trash"></i> Delete Listing
+                        </button>
+                    `;
+                } else {
+                    // Show purchase/wishlist/contact buttons for buyers
+                    let buttonsHtml = '';
+                    
+                    // Add purchase button if book is for sale and user is logged in
+                    if ((book.listing_type === 'sale' || book.listing_type === 'sale_or_swap') && currentUser) {
+                        buttonsHtml += `
+                            <button type="button" class="btn btn-primary" onclick="initiateBookPurchase(${book.id}, ${book.price})">
+                                <i class="fas fa-shopping-cart"></i> Purchase
+                            </button>
+                        `;
+                    }
+                    
+                    // Add wishlist button
+                    buttonsHtml += `
+                        <button type="button" class="btn btn-secondary" onclick="toggleWishlist()">
+                            <i class="fas fa-heart"></i> <span id="wishlist-text">Add to Wishlist</span>
+                        </button>
+                    `;
+                    
+                    // Add contact seller button
+                    buttonsHtml += `
+                        <button type="button" class="btn btn-outline" id="contact-seller-action">
+                            <i class="fas fa-envelope"></i> Contact Seller
+                        </button>
+                    `;
+                    
+                    actionButtons.innerHTML = buttonsHtml;
+
+                    // Set up event listeners for seller actions
+                    if (book.seller) {
+                        const contactBtn = document.getElementById('contact-seller-btn');
+                        if (contactBtn) {
+                            contactBtn.onclick = () => contactSeller(book.seller.username);
+                        }
+                        
+                        const viewBooksBtn = document.getElementById('view-seller-books');
+                        if (viewBooksBtn) {
+                            viewBooksBtn.href = 'books.html?seller=' + encodeURIComponent(book.seller.username);
+                        }
+
+                        const contactAction = document.getElementById('contact-seller-action');
+                        if (contactAction) {
+                            contactAction.onclick = () => contactSeller(book.seller.username);
+                        }
+                    }
+
+                    // Check if book is in user's wishlist
+                    if (currentUser) {
+                        const isInWishlist = await window.api.wishlist.isInWishlist(book.id);
+                        const wishlistText = document.getElementById('wishlist-text');
+                        if (isInWishlist) {
+                            wishlistText.parentElement.classList.add('active');
+                            wishlistText.textContent = 'Remove from Wishlist';
+                        }
+                    }
+                }
+
+                // Update book description
+                document.getElementById('book-description').textContent = book.description || 'No description available.';
+
+                // Update book image
+            const mainImage = document.getElementById('main-book-image');
+                if (book.cover_image) {
+                    mainImage.src = book.cover_image;
+                } else {
+                    mainImage.src = '/static/img/default-book-cover.jpg';
+                }
+
+                // Update details tab
+                const detailsTab = document.getElementById('details');
+                detailsTab.innerHTML = `
+                    <h3>Book Specifics</h3>
+                    <ul class="details-list">
+                        <li><strong>Category:</strong> ${book.category ? book.category.name : 'Uncategorized'}</li>
+                        <li><strong>Condition:</strong> ${book.condition || 'Not specified'}</li>
+                        <li><strong>Listing Type:</strong> ${book.listing_type === 'swap' ? 'For Swap' : 
+                                                          book.listing_type === 'sale_or_swap' ? 'For Sale or Swap' : 'For Sale'}</li>
+                        <li><strong>Price:</strong> ${book.price ? `$${book.price}` : 'N/A'}</li>
+                    </ul>
+                `;
+
+                // Update seller tab with more detailed information
+                const sellerTab = document.getElementById('seller');
+                sellerTab.innerHTML = `
+                    <h3>About the Seller</h3>
+                    <div class="seller-profile-brief">
+                        <div class="seller-header">
+                            <i class="fas fa-user-circle fa-3x"></i>
+                            <div class="seller-info">
+                                <h4>${book.seller ? book.seller.username : 'Unknown'}</h4>
+                            </div>
+                        </div>
+                        <div class="seller-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">${book.seller ? book.seller.total_books || 0 : 0}</div>
+                                <div class="stat-label">Books Listed</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${book.seller ? book.seller.successful_sales || 0 : 0}</div>
+                                <div class="stat-label">Successful Sales</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">
+                                    <i class="fas fa-star"></i> ${book.seller ? book.seller.rating || '0.0' : '0.0'}
+                                </div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="seller-actions" style="margin-top: 20px; text-align: center;">
+                            <a href="#" class="btn btn-primary" id="contact-seller-btn">
+                                <i class="fas fa-envelope"></i> Contact Seller
+                            </a>
+                            <a href="#" class="btn btn-secondary" id="view-seller-books">
+                                <i class="fas fa-book"></i> View All Books
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                // Update navigation
+                await window.api.auth.updateNavigation();
+
+            } catch (error) {
+                console.error('Error loading book details:', error);
+                alert('Failed to load book details. Please try again later.');
+            }
+        });
+
+        // Function to handle contacting seller
+        async function contactSeller(sellerUsername) {
+            // Check if user is logged in
+            const currentUser = await window.api.auth.getCurrentUser();
+            if (!currentUser) {
+                window.location.href = '/login.html';
+                return;
+            }
+
+            // Don't allow sending messages to yourself
+            if (currentUser.username === sellerUsername) {
+                alert("You cannot send messages to yourself.");
+                return;
+            }
+
+            // Show the message modal
+            const modal = document.getElementById('message-modal');
+            const recipientName = document.getElementById('recipient-name');
+            recipientName.textContent = sellerUsername;
+            modal.style.display = 'block';
+        }
+
+        // Function to close the message modal
+        function closeMessageModal() {
+            const modal = document.getElementById('message-modal');
+            modal.style.display = 'none';
+            // Reset form and messages
+            document.getElementById('message-form').reset();
+            document.getElementById('message-error').style.display = 'none';
+            document.getElementById('message-success').style.display = 'none';
+        }
+
+        // Function to send a message
+        async function sendMessage(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const messageInput = form.querySelector('.message-input');
+            const errorDiv = document.getElementById('message-error');
+            const successDiv = document.getElementById('message-success');
+            const recipientUsername = document.getElementById('recipient-name').textContent;
+
+            try {
+                await window.api.messages.send({
+                    recipient_username: recipientUsername,
+                    content: messageInput.value.trim(),
+                });
+
+                // Show success message
+                successDiv.textContent = 'Message sent successfully!';
+                successDiv.style.display = 'block';
+                errorDiv.style.display = 'none';
+
+                // Clear form and close modal after a short delay
+                setTimeout(() => {
+                    form.reset();
+                    closeMessageModal();
+                }, 2000);
+            } catch (error) {
+                // Show error message
+                errorDiv.textContent = error.message || 'Failed to send message';
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('message-modal');
+            if (event.target === modal) {
+                closeMessageModal();
+            }
+        }
+
+        // Function to delete a book
+        async function deleteBook(bookId) {
+            if (!confirm('Are you sure you want to delete this book listing?')) {
+                return;
+            }
+
+            try {
+                await window.api.books.delete(bookId);
+                alert('Book listing deleted successfully');
+                window.location.href = '/books.html';
+            } catch (error) {
+                console.error('Error deleting book:', error);
+                alert('Failed to delete book: ' + error.message);
+            }
+        }
+
+        // Function to handle book purchase
+        async function initiateBookPurchase(bookId, price) {
+            try {
+                // Check if user is logged in
+                const currentUser = await window.api.auth.getCurrentUser();
+                if (!currentUser) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                // Redirect to purchase page
+                window.location.href = `/purchase.html?id=${bookId}`;
+            } catch (error) {
+                console.error('Error initiating purchase:', error);
+                alert('Failed to initiate purchase: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

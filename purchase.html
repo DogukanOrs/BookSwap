@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase - BookSwap</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .purchase-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .purchase-steps {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .step-header {
+            background: #e31837;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-header h2 {
+            margin: 0;
+            font-size: 1.2em;
+        }
+
+        .step-content {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .required {
+            color: #e31837;
+        }
+
+        .address-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .order-summary {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+        }
+
+        .summary-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-content {
+            padding: 20px;
+        }
+
+        .book-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .book-image {
+            width: 80px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .book-details h3 {
+            margin: 0 0 5px 0;
+            font-size: 1em;
+        }
+
+        .book-price {
+            color: #e31837;
+            font-weight: bold;
+        }
+
+        .price-breakdown {
+            margin-top: 20px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .total-row {
+            border-top: 2px solid #eee;
+            padding-top: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .btn-save {
+            background: #e31837;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .btn-save:hover {
+            background: #c41230;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-option {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option.active {
+            border-color: #007bff;
+            background: #f8f9fa;
+        }
+
+        .payment-option i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .card-form {
+            margin-top: 20px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo"><a href="index.html">BookSwap</a></h1>
+            <nav>
+                <div class="nav-left">
+                    <ul class="main-nav">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="add_book.html">Add Book</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                    </ul>
+                </div>
+                <div class="nav-right">
+                    <div id="profile-button-container"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="purchase-container">
+            <div class="purchase-steps">
+                <div class="step-header">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h2>1. Address Information</h2>
+                </div>
+                <div class="step-content">
+                    <form id="address-form">
+                        <div class="form-group">
+                            <label>Address Type</label>
+                            <select name="addressType" required>
+                                <option value="personal">Personal Address</option>
+                                <option value="business">Business Address</option>
+                            </select>
+                        </div>
+                        <div class="address-grid">
+                            <div class="form-group">
+                                <label>Full Name <span class="required">*</span></label>
+                                <input type="text" name="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number <span class="required">*</span></label>
+                                <input type="tel" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label>City <span class="required">*</span></label>
+                                <select name="city" required>
+                                    <option value="">Select City</option>
+                                    <option value="istanbul">Istanbul</option>
+                                    <option value="ankara">Ankara</option>
+                                    <option value="izmir">Izmir</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>District <span class="required">*</span></label>
+                                <select name="district" required>
+                                    <option value="">Select District</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Address <span class="required">*</span></label>
+                                <textarea name="address" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Postal Code</label>
+                                <input type="text" name="postalCode">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="step-header">
+                    <i class="fas fa-credit-card"></i>
+                    <h2>2. Payment Information</h2>
+                </div>
+                <div class="step-content">
+                    <div class="payment-options">
+                        <div class="payment-option active">
+                            <i class="fas fa-credit-card"></i>
+                            <div>Credit Card</div>
+                        </div>
+                    </div>
+                    <form id="payment-form" class="card-form">
+                        <div class="form-group">
+                            <label>Card Holder Name <span class="required">*</span></label>
+                            <input type="text" name="cardName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Number <span class="required">*</span></label>
+                            <input type="text" name="cardNumber" maxlength="16" required>
+                        </div>
+                        <div class="card-grid">
+                            <div class="form-group">
+                                <label>Expiration Date <span class="required">*</span></label>
+                                <input type="text" name="expiry" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV <span class="required">*</span></label>
+                                <input type="text" name="cvv" maxlength="3" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-save">Complete Purchase</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <div class="summary-header">
+                    <h3>Order Summary</h3>
+                </div>
+                <div class="summary-content">
+                    <div class="book-item">
+                        <img src="" alt="Book Cover" class="book-image" id="book-cover">
+                        <div class="book-details">
+                            <h3 id="book-title">Book Title</h3>
+                            <p id="book-author">Author Name</p>
+                            <p class="book-price" id="book-price">₺0.00</p>
+                        </div>
+                    </div>
+                    <div class="price-breakdown">
+                        <div class="price-row">
+                            <span>Subtotal</span>
+                            <span id="subtotal">₺0.00</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Shipping</span>
+                            <span id="shipping">₺59.90</span>
+                        </div>
+                        <div class="price-row total-row">
+                            <span>Total</span>
+                            <span id="total">₺0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="static/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Get book ID from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookId = urlParams.get('id');
+
+            if (!bookId) {
+                alert('No book selected');
+                window.location.href = '/books.html';
+                return;
+            }
+
+            try {
+                // Fetch book details
+                const book = await window.api.books.getById(bookId);
+                
+                // Convert price to number and handle invalid values
+                const price = parseFloat(book.price) || 0;
+                const shipping = 59.90;
+                const total = price + shipping;
+
+                // Update order summary
+                document.getElementById('book-title').textContent = book.title || 'Unknown Title';
+                document.getElementById('book-author').textContent = book.author || 'Unknown Author';
+                document.getElementById('book-price').textContent = `₺${price.toFixed(2)}`;
+                document.getElementById('subtotal').textContent = `₺${price.toFixed(2)}`;
+                document.getElementById('total').textContent = `₺${total.toFixed(2)}`;
+                
+                if (book.cover_image) {
+                    document.getElementById('book-cover').src = book.cover_image;
+                } else {
+                    document.getElementById('book-cover').src = '/static/img/default-book-cover.jpg';
+                }
+
+                // Handle form submission
+                document.getElementById('payment-form').addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    // Show success message
+                    alert('Purchase successful! This is a demo purchase.');
+                    
+                    // Redirect to books page
+                    window.location.href = '/books.html';
+                });
+
+            } catch (error) {
+                console.error('Error loading book details:', error);
+                alert('Failed to load book details. Please try again later.');
+            }
+        });
+
+        // Update districts based on selected city
+        document.querySelector('select[name="city"]').addEventListener('change', function(e) {
+            const city = e.target.value;
+            const districtSelect = document.querySelector('select[name="district"]');
+            districtSelect.innerHTML = '<option value="">Select District</option>';
+            
+            // Add sample districts based on selected city
+            if (city === 'istanbul') {
+                ['Kadıköy', 'Beşiktaş', 'Üsküdar', 'Şişli'].forEach(district => {
+                    const option = new Option(district, district.toLowerCase());
+                    districtSelect.add(option);
+                });
+            } else if (city === 'ankara') {
+                ['Çankaya', 'Keçiören', 'Mamak', 'Yenimahalle'].forEach(district => {
+                    const option = new Option(district, district.toLowerCase());
+                    districtSelect.add(option);
+                });
+            } else if (city === 'izmir') {
+                ['Konak', 'Karşıyaka', 'Bornova', 'Buca'].forEach(district => {
+                    const option = new Option(district, district.toLowerCase());
+                    districtSelect.add(option);
+                });
+            }
+        });
+    </script>
+</body>
+</html> 

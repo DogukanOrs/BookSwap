@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Books - BookSwap</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="static/books.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .profile-button {
+            position: relative;
+        }
+        .profile-trigger {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+        .profile-trigger:hover, .profile-trigger.active {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        .profile-trigger i {
+            font-size: 24px;
+            color: #007bff;
+        }
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            min-width: 250px;
+            z-index: 1000;
+            margin-top: 10px;
+        }
+        .profile-dropdown.open {
+            display: block;
+        }
+        .user-info {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .user-avatar {
+            font-size: 40px;
+            color: #007bff;
+        }
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+        .username {
+            font-weight: bold;
+            color: #333;
+        }
+        .user-email {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .dropdown-divider {
+            height: 1px;
+            background-color: #eee;
+            margin: 5px 0;
+        }
+        .profile-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .profile-dropdown a:hover {
+            background-color: #f8f9fa;
+            color: #007bff;
+        }
+        .profile-dropdown a i {
+            width: 20px;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .profile-dropdown {
+                position: fixed;
+                top: 60px;
+                right: 10px;
+                left: 10px;
+                width: auto;
+            }
+        }
+
+        /* Pagination Styles */
+        .pagination-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .btn-page {
+            padding: 0.5rem 1rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-page:hover {
+            background-color: #0056b3;
+        }
+        .page-info {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        /* Book List Styles */
+        .book-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .book-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            min-height: 400px;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .book-card img {
+            width: 150px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .book-card h4 {
+            font-size: 1.1em;
+            margin: 10px 0;
+            text-align: center;
+            color: #333;
+        }
+
+        .book-card p {
+            margin: 5px 0;
+            color: #666;
+            text-align: center;
+        }
+
+        .book-card .author {
+            color: #666;
+            font-style: italic;
+        }
+
+        .book-card .price {
+            font-weight: bold;
+            color: #2ecc71;
+            margin: 8px 0;
+        }
+
+        .book-card .seller {
+            font-size: 0.9em;
+            color: #666;
+            margin: 8px 0;
+        }
+
+        .book-card .seller i {
+            color: #007bff;
+            margin-right: 5px;
+        }
+
+        .book-card .btn {
+            margin-top: auto;
+            padding: 8px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .book-card .btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .book-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .book-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo"><a href="index.html">BookSwap</a></h1>
+            <nav>
+                <div class="nav-left">
+                    <ul class="main-nav">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="books.html" class="active">Books</a></li>
+                        <li><a href="add_book.html">Add Book</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                        <li><a href="login.html" id="login-link">Login</a></li>
+                    </ul>
+                </div>
+                <div class="nav-right">
+                    <div id="profile-button-container"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="page-header">
+            <div class="container">
+                <h2>Browse All Books</h2>
+                <p>Find your next favorite read from our collection.</p>
+            </div>
+        </section>
+
+        <div class="container page-content-wrapper">
+            <aside id="filters-sidebar">
+                <h4><i class="fas fa-filter"></i> Filters</h4>
+
+                <div class="filter-group">
+                    <h5>Categories</h5>
+                    <ul id="category-list">
+                        <!-- Categories will be loaded dynamically -->
+                    </ul>
+                </div>
+
+                <div class="filter-group">
+                    <h5>Listing Type</h5>
+                    <ul>
+                        <li><label><input type="checkbox" name="listing_type" value="sale"> For Sale</label></li>
+                        <li><label><input type="checkbox" name="listing_type" value="swap"> For Swap</label></li>
+                        <li><label><input type="checkbox" name="listing_type" value="sale_or_swap"> For Sale or Swap</label></li>
+                    </ul>
+                </div>
+
+                <div class="filter-group">
+                    <h5>Condition</h5>
+                    <ul>
+                        <li><label><input type="checkbox" name="condition" value="new"> New</label></li>
+                        <li><label><input type="checkbox" name="condition" value="like_new"> Like New</label></li>
+                        <li><label><input type="checkbox" name="condition" value="very_good"> Very Good</label></li>
+                        <li><label><input type="checkbox" name="condition" value="good"> Good</label></li>
+                        <li><label><input type="checkbox" name="condition" value="acceptable"> Acceptable</label></li>
+                    </ul>
+                </div>
+
+                <div class="filter-group">
+                    <h5>Author</h5>
+                    <input type="text" placeholder="Search author..." class="filter-search-input">
+                </div>
+                <button type="button" class="btn-apply-filters">Apply Filters</button>
+            </aside>
+
+            <section id="book-listing-area">
+                <div class="sorting-options">
+                    <label for="sort-by">Sort by:</label>
+                    <select name="sort-by" id="sort-by">
+                        <option value="newest">Newest First</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="title-asc">Title: A-Z</option>
+                        <option value="popularity">Popularity</option>
+                    </select>
+                </div>
+
+                <div class="book-list">
+                    <div class="loading">Loading books...</div>
+                </div>
+
+                <div class="pagination">
+                    <!-- Pagination will be added dynamically when implemented -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Book Exchange Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Add API JavaScript file -->
+    <script src="/static/js/api.js"></script>
+    <script>
+        // Function to create a book card element
+        function createBookCard(book) {
+            const defaultCoverUrl = '/static/img/default-book-cover.jpg';
+            const coverUrl = book.cover_image || defaultCoverUrl;
+            
+            return `
+                <div class="book-card">
+                    <img src="${coverUrl}" alt="${book.title} Cover" onerror="this.src='${defaultCoverUrl}'">
+                    <h4>${book.title}</h4>
+                    <p class="author">${book.author}</p>
+                    <p class="price">${book.listing_type === 'swap' ? 'For Swap' : 
+                                    book.listing_type === 'sale_or_swap' ? `$${book.price} (or Swap)` : 
+                                    `$${book.price}`}</p>
+                    <p class="seller"><i class="fas fa-user"></i> Listed by: ${book.seller ? book.seller.username : 'Unknown'}</p>
+                    <a href="book_detail.html?id=${book.id}" class="btn">Details</a>
+                </div>
+            `;
+        }
+
+        // Function to update book list
+        async function updateBookList(filters = {}, page = 1) {
+            const bookList = document.querySelector('.book-list');
+            const paginationContainer = document.querySelector('.pagination');
+            bookList.innerHTML = '<div class="loading">Loading books...</div>';
+
+            try {
+                // Add page parameter to filters
+                const queryParams = { ...filters, page };
+                const response = await window.api.books.getAll(queryParams);
+                console.log('Raw API Response:', response);
+
+                // Handle paginated response
+                const books = response.results || [];
+                const totalBooks = response.count || 0;
+                const totalPages = response.count ? Math.ceil(response.count / (response.results?.length || 5)) : 1;
+                
+                console.log(`Showing page ${page} of ${totalPages} (${totalBooks} total books)`);
+
+                if (!Array.isArray(books)) {
+                    console.error('Invalid response format. Expected array, got:', typeof books);
+                    bookList.innerHTML = '<div class="error">Invalid data received from server. Expected array of books.</div>';
+                    return;
+                }
+
+                if (books.length === 0) {
+                    bookList.innerHTML = '<div class="no-books">No books found matching your criteria.</div>';
+                    paginationContainer.innerHTML = '';
+                    return;
+                }
+
+                // Render books
+                bookList.innerHTML = books.map(book => createBookCard(book)).join('');
+
+                // Update pagination
+                let paginationHTML = '<div class="pagination-controls">';
+                if (page > 1) {
+                    paginationHTML += `<button onclick="updateBookList(${JSON.stringify(filters)}, ${page - 1})" class="btn-page">Previous</button>`;
+                }
+                paginationHTML += `<span class="page-info">Page ${page} of ${totalPages}</span>`;
+                if (page < totalPages) {
+                    paginationHTML += `<button onclick="updateBookList(${JSON.stringify(filters)}, ${page + 1})" class="btn-page">Next</button>`;
+                }
+                paginationHTML += '</div>';
+                paginationContainer.innerHTML = paginationHTML;
+
+            } catch (error) {
+                console.error('Detailed error loading books:', {
+                    message: error.message,
+                    stack: error.stack,
+                    error
+                });
+                bookList.innerHTML = `<div class="error">Failed to load books: ${error.message}</div>`;
+                paginationContainer.innerHTML = '';
+            }
+        }
+
+        // Function to update category list
+        async function updateCategories() {
+            try {
+                const categoryList = document.getElementById('category-list');
+                if (!categoryList) {
+                    console.error('Category list element not found');
+                    return;
+                }
+
+                const categories = await window.api.books.getCategories();
+                
+                categoryList.innerHTML = categories.map(category => `
+                    <li>
+                        <a href="#" data-category-id="${category.id}">
+                            ${category.name}
+                        </a>
+                    </li>
+                `).join('');
+
+                // Add event listeners to category links
+                categoryList.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', async (e) => {
+                        e.preventDefault();
+                        const categoryId = e.target.dataset.categoryId;
+                        await updateBookList({ category: categoryId });
+                        
+                        // Update active state
+                        categoryList.querySelectorAll('a').forEach(a => a.classList.remove('active'));
+                        e.target.classList.add('active');
+                    });
+                });
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                const categoryList = document.getElementById('category-list');
+                if (categoryList) {
+                    categoryList.innerHTML = '<li class="error">Failed to load categories</li>';
+                }
+            }
+        }
+
+        // Handle sorting
+        document.getElementById('sort-by').addEventListener('change', async function(e) {
+            const sortValue = e.target.value;
+            const [field, order] = sortValue.split('-');
+            await updateBookList({ ordering: order === 'desc' ? `-${field}` : field });
+        });
+
+        // Handle listing type filters
+        document.querySelectorAll('input[name="listing_type"]').forEach(input => {
+            input.addEventListener('change', async function() {
+                const checkedTypes = Array.from(document.querySelectorAll('input[name="listing_type"]:checked'))
+                    .map(cb => cb.value);
+                if (checkedTypes.length > 0) {
+                    await updateBookList({ listing_type: checkedTypes.join(',') });
+                } else {
+                    await updateBookList();
+                }
+            });
+        });
+
+        // Handle condition filters
+        document.querySelectorAll('input[name="condition"]').forEach(input => {
+            input.addEventListener('change', async function() {
+                const checkedTypes = Array.from(document.querySelectorAll('input[name="condition"]:checked'))
+                    .map(cb => cb.value);
+                if (checkedTypes.length > 0) {
+                    await updateBookList({ condition: checkedTypes.join(',') });
+                } else {
+                    await updateBookList();
+                }
+            });
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                console.log('Page initialization started...');
+                // Update navigation
+                await window.api.auth.updateNavigation();
+                console.log('Navigation updated');
+                
+                // Load categories and books
+                await updateCategories();
+                console.log('Categories updated');
+                
+                // Check for category parameter in URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const categoryParam = urlParams.get('category');
+                
+                if (categoryParam) {
+                    console.log('Category parameter found:', categoryParam);
+                    // Wait for categories to load
+                    const categoryLinks = document.querySelectorAll('#category-list a');
+                    // Find and click the matching category
+                    categoryLinks.forEach(link => {
+                        const linkText = link.textContent.trim().toLowerCase();
+                        const paramText = categoryParam.replace(/-/g, ' ').toLowerCase();
+                        if (linkText === paramText) {
+                            // Simulate a click on the category
+                            link.click();
+                            // Add active class
+                            link.classList.add('active');
+                        }
+                    });
+                } else {
+                    // If no category parameter, load all books
+                    await updateBookList();
+                }
+                console.log('Initial book list update completed');
+
+            } catch (error) {
+                console.error('Error during page initialization:', error);
+            }
+        });
+    </script>
+</body>
+</html>

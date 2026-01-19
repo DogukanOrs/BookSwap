@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BookSwap</title>
+    <link rel="stylesheet" href="static/style.css"> <link rel="stylesheet" href="static/auth-pages.css"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo"><a href="index.html">BookSwap</a></h1>
+            <nav>
+                <div class="nav-left">
+                    <ul class="main-nav">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="add_book.html">Add Book</a></li>
+                        <li><a href="login.html" class="active" id="login-link">Login</a></li>
+                    </ul>
+                </div>
+                <div class="nav-right">
+                    <div id="profile-button-container"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-container">
+            <div class="auth-form-wrapper">
+                <h2>Welcome Back!</h2>
+                <p class="auth-subtitle">Login to continue to BookSwap.</p>
+                
+                <!-- Success message for new registrations -->
+                <div id="registration-success" class="alert alert-success" style="display: none; margin-bottom: 20px; padding: 15px; background-color: #d4edda; color: #155724; border-radius: 4px; border: 1px solid #c3e6cb;">
+                    <i class="fas fa-check-circle"></i> Account created successfully! Please log in to continue.
+                </div>
+
+                <form id="login-form" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="username">Username <span class="required">*</span></label>
+                        <input type="text" id="username" name="username" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password <span class="required">*</span></label>
+                        <input type="password" id="password" name="password" required autocomplete="current-password">
+                    </div>
+                    <div class="form-group form-inline">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember_me"> Remember Me
+                        </label>
+                        <a href="forgot-password.html" class="form-link">Forgot Password?</a>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-block">Login</button>
+                    </div>
+                </form>
+                <div class="auth-footer-link">
+                    <p>Don't have an account? <a href="register.html">Sign Up Now</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Book Exchange Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Add API JavaScript file -->
+    <script src="/static/js/api.js"></script>
+    <script>
+        // Check if we're coming from registration
+        const urlParams = new URLSearchParams(window.location.search);
+        const registered = urlParams.get('registered');
+        const username = urlParams.get('username');
+        
+        if (registered === 'true') {
+            // Show success message
+            document.getElementById('registration-success').style.display = 'block';
+            // Pre-fill username if provided
+            if (username) {
+                document.getElementById('username').value = decodeURIComponent(username);
+                // Focus on password field
+                document.getElementById('password').focus();
+            }
+            // Remove the query parameters from URL without refreshing
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                await window.api.auth.updateNavigation();
+            } catch (error) {
+                console.error('Error updating navigation:', error);
+            }
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                console.log('Login form submitted, attempting login...');
+                const loginResult = await window.api.auth.login({
+                    username: username,
+                    password: password
+                });
+                
+                console.log('Login successful, login result:', loginResult);
+                
+                // Update navigation before redirecting
+                console.log('Updating navigation after successful login...');
+                await window.api.auth.updateNavigation();
+                
+                // Redirect to home page after successful login
+                console.log('Redirecting to home page...');
+                window.location.href = '/index.html';
+            } catch (error) {
+                console.error('Login failed:', error);
+                alert('Login failed: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>

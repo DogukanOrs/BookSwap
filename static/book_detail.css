@@ -1,0 +1,391 @@
+/* ==========================================================================
+   Book Detail Page Specific Styles (book-detail-page.css)
+   ========================================================================== */
+
+.book-detail-page-main {
+    padding: 30px 0 50px 0; /* Top and bottom padding for the page */
+    background-color: #f9f9f9; /* Light background for the whole detail page section */
+}
+
+.book-detail-layout {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    gap: 40px; /* Space between gallery and info columns */
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    margin-bottom: 40px;
+}
+
+/* --- Book Gallery --- */
+.book-gallery {
+    flex: 0 0 calc(40% - 20px); /* Approx 40% width, accounting for gap */
+    max-width: 400px; /* Max width for the gallery */
+}
+
+.main-image-container {
+    margin-bottom: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden; /* Ensure image stays within rounded borders */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+#main-book-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 2 / 3; /* Common book cover aspect ratio */
+    object-fit: cover;
+}
+
+.thumbnail-gallery {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start; /* Or center */
+}
+
+.thumbnail-item {
+    width: 70px; /* Adjust size as needed */
+    height: 105px; /* Maintain aspect ratio */
+    object-fit: cover;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.3s ease, transform 0.2s ease;
+}
+
+.thumbnail-item:hover {
+    border-color: #007BFF;
+    transform: scale(1.05);
+}
+
+.thumbnail-item.active-thumb {
+    border-color: #007BFF; /* Main site blue */
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+}
+
+/* --- Book Info & Actions --- */
+.book-info-actions {
+    flex: 1; /* Takes remaining space */
+    min-width: 300px; /* Prevent excessive squishing on smaller flex layouts */
+    padding-left: 20px; /* Space from the gallery */
+}
+
+.book-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.book-author {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 15px;
+}
+.book-author a {
+    color: #007BFF;
+    text-decoration: none;
+}
+.book-author a:hover {
+    text-decoration: underline;
+}
+
+.book-meta-top {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #666;
+}
+.book-condition strong {
+    color: #333;
+}
+.book-category-tag a {
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    text-decoration: none;
+}
+.book-category-tag a:hover {
+    background-color: #007BFF;
+    color: #fff;
+}
+
+
+.book-price-status {
+    margin-bottom: 25px;
+}
+.book-price-status .price {
+    font-size: 28px;
+    font-weight: 700;
+    color: #007BFF; /* Main site blue */
+    margin-right: 10px;
+}
+.book-price-status .status {
+    font-size: 16px;
+    color: #28a745; /* Green for 'For Sale', adjust for 'Swap' */
+    font-weight: 500;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* Space between buttons */
+    margin-bottom: 25px;
+}
+
+.action-buttons .btn { /* Assuming global .btn styles */
+    padding: 10px 20px; /* Adjust padding for these specific buttons */
+    font-size: 16px;
+}
+.action-buttons .btn i {
+    margin-right: 8px;
+}
+.btn-lg { /* if you want larger buttons */
+    padding: 12px 25px;
+    font-size: 17px;
+}
+.btn-outline { /* Example for an outline button */
+    background-color: transparent;
+    color: #007BFF;
+    border: 2px solid #007BFF;
+}
+.btn-outline:hover {
+    background-color: #007BFF;
+    color: #fff;
+}
+
+/* Wishlist button styles */
+.btn-secondary {
+    background-color: #6c757d;
+    color: #fff;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.btn-secondary.active {
+    background-color: #dc3545;
+}
+
+.btn-secondary.active:hover {
+    background-color: #c82333;
+}
+
+.btn-secondary i {
+    transition: transform 0.3s ease;
+}
+
+.btn-secondary:hover i {
+    transform: scale(1.2);
+}
+
+.book-short-summary {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.6;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+.book-short-summary h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+/* --- More Details Section (Tabs) --- */
+.book-more-details {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 25px;
+}
+
+.tab-link {
+    background-color: transparent;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #555;
+    transition: color 0.3s ease, border-bottom-color 0.3s ease;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px; /* Align with parent border */
+}
+
+.tab-link:hover {
+    color: #007BFF;
+}
+
+.tab-link.active {
+    color: #007BFF; /* Main site blue */
+    border-bottom-color: #007BFF;
+}
+
+.tab-content {
+    display: none; /* Hidden by default, shown by JS */
+    padding: 15px 5px; /* Padding for content within tabs */
+    line-height: 1.7;
+    color: #333;
+}
+.tab-content.active {
+    display: block; /* Show active tab content */
+}
+
+.tab-content h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.details-list {
+    list-style: none;
+    padding-left: 0;
+}
+.details-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 15px;
+}
+.details-list li:last-child {
+    border-bottom: none;
+}
+.details-list li strong {
+    color: #333;
+    min-width: 150px; /* Align keys */
+    display: inline-block;
+}
+.details-list .tag {
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-right: 5px;
+    display: inline-block;
+    margin-bottom: 3px;
+}
+
+/* Seller Info Tab */
+.seller-profile-brief {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+}
+.seller-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ddd;
+}
+.seller-details p {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+.seller-details p strong {
+    color: #333;
+}
+.seller-details a {
+    color: #007BFF;
+    text-decoration: none;
+}
+.seller-details a:hover {
+    text-decoration: underline;
+}
+.seller-details i.fa-star, .seller-details i.fa-star-half-alt {
+    color: #f0ad4e; /* Star color */
+}
+.btn-sm { /* For smaller buttons like "View other books" */
+    padding: 6px 12px;
+    font-size: 14px;
+    /* Assuming global .btn styles are inherited */
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .book-gallery {
+        flex: 0 0 calc(45% - 20px); /* Gallery takes a bit more space on tablets */
+        max-width: none; /* Remove max-width */
+    }
+    .book-info-actions {
+        padding-left: 0; /* No extra padding if it wraps below */
+    }
+}
+
+@media (max-width: 768px) {
+    .book-detail-layout {
+        flex-direction: column; /* Stack gallery and info */
+        gap: 25px;
+        padding: 20px;
+    }
+    .book-gallery {
+        flex-basis: auto; /* Allow it to take natural height */
+        width: 100%;
+        max-width: 350px; /* Limit gallery width even when stacked */
+        margin: 0 auto; /* Center the gallery */
+    }
+    .book-info-actions {
+        width: 100%;
+    }
+    .book-title {
+        font-size: 28px;
+    }
+    .book-price-status .price {
+        font-size: 24px;
+    }
+    .action-buttons {
+        justify-content: center; /* Center buttons */
+    }
+    .tabs {
+        flex-wrap: wrap; /* Allow tabs to wrap on small screens */
+    }
+    .tab-link {
+        flex-basis: 50%; /* Two tabs per row approx */
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .book-title {
+        font-size: 24px;
+    }
+    .thumbnail-item {
+        width: 60px;
+        height: 90px;
+    }
+    .action-buttons .btn {
+        width: 100%; /* Stack buttons */
+    }
+    .tab-link {
+        flex-basis: 100%; /* One tab per row */
+    }
+    .seller-profile-brief {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
